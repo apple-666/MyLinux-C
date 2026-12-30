@@ -91,7 +91,9 @@ int main(){
 	int i = 0;
 	for(i = 0;i<3;i++){
 		ret = pthread_create(&thread1[i],NULL,producer,NULL);
+		if (ret != 0) { fprintf(stderr, "pthread_create: %s\n", strerror(ret)); return 1; }
 		ret = pthread_create(&thread2[i],NULL,consumer,NULL);
+		if (ret != 0) { fprintf(stderr, "pthread_create: %s\n", strerror(ret)); return 1; }
 	}
 
 	// 3 join 等待线程结束	

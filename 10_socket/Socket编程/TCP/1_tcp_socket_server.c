@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include<stdio.h>
 #include<string.h>
 #include<unistd.h>
@@ -55,7 +56,7 @@ int main(){
 	}
 	int i;
 	for(i=0;i<size;i++){
-		buf[i] = toupper(buf[i]);
+		buf[i] = toupper((unsigned char)buf[i]);
 	}
 	int rw = write(conn,buf,size) ;
 	if(rw == -1){

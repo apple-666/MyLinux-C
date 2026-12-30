@@ -11,8 +11,6 @@ void *mythread(void *arg)
 {
 	while(1)
 	{
-		int a;
-		int b;
 
 		//设置取消点
 		//pthread_testcancel();

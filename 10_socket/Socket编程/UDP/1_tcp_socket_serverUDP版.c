@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
@@ -46,7 +47,7 @@ int main(){
 		}
 		int i;
 		for(i = 0;i<size;i++){
-			buf[i] = toupper(buf[i]);
+			buf[i] = toupper((unsigned char)buf[i]);
 		}
 		if(sendto(sockfd,buf,size,0,(struct sockaddr*)&cli,sizeof(cli))==-1){
 			perror("sendto error");

@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
@@ -12,7 +13,7 @@
 // 对子进程做资源回收
 void waitchild(int sigo)
 {
-	printf("捕获到%号信号\n",sigo);
+	printf("捕获到%d号信号\n",sigo);
 	while(1){
 		pid_t pid = waitpid(-1,NULL,WNOHANG);
 		if(pid == -1){
@@ -110,7 +111,7 @@ int main(){
 				printf("接收到客户端的数据:%s\n",buf);
 				int i;
 				for(i=0;i<size;i++){
-					buf[i] = toupper(buf[i]);
+					buf[i] = toupper((unsigned char)buf[i]);
 				}
 				int rw = write(conn,buf,size) ;
 				if(rw == -1){

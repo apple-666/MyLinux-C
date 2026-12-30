@@ -21,11 +21,12 @@ void *mythread(void *arg)
 	//printf("n==[%d]\n", n);
 	printf("[%d][%s]\n", p->data, p->name);
 	printf("child thread, pid==[%d], id==[%ld]\n", getpid(), pthread_self());
+	return NULL;
 }
 
 int main()
 {
-	int n = 99;
+	//int n = 99;
 	struct Test t;
 	memset(&t, 0x00, sizeof(struct Test));
 	t.data = 88;

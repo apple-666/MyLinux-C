@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-cc=(gcc -std=gnu11 -Wall -pthread -I04_文件和目录/testlib/include)
+cc=(gcc -std=gnu11 -Wall -Werror -pthread -I04_文件和目录/testlib/include)
 count=0
 failed=0
 while IFS= read -r -d '' src; do
@@ -41,3 +41,5 @@ done
 kill -0 "$pid"
 timeout 5 "$work/client" | grep -F 'APPLE COME ON'
 wait "$pid"
+"${cc[@]}" 06_进程间通信/zuoye/test.c -o "$work/string"
+"$work/string" | grep -Fx 'Hello world'

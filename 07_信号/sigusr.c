@@ -29,7 +29,6 @@ void func2(int signo)
 
 int main(int argc, char *argv[])
 {
-	int ret;
 	pid_t pid;
 	
 	pid = fork();

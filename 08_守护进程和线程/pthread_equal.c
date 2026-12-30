@@ -10,6 +10,7 @@
 void *mythread(void *arg)
 {
 	printf("child thread, pid==[%d], id==[%ld]\n", getpid(), pthread_self());
+	return NULL;
 }
 
 int main()

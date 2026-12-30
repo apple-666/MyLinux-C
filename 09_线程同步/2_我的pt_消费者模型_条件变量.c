@@ -82,7 +82,9 @@ int main(){
 
 	// 2 创建生产者+消费者线程
 	ret = pthread_create(&thread1,NULL,producer,NULL);
+	if (ret != 0) { fprintf(stderr, "pthread_create: %s\n", strerror(ret)); return 1; }
 	ret = pthread_create(&thread2,NULL,consumer,NULL);
+	if (ret != 0) { fprintf(stderr, "pthread_create: %s\n", strerror(ret)); return 1; }
 
 	// 3 join 等待线程结束	
 	pthread_join(thread1,NULL);

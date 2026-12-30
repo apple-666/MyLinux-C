@@ -12,7 +12,7 @@ int main(int argc, char *argv[])
 	//int stat(const char *pathname, struct stat *buf);
 	struct stat st;
 	stat(argv[1], &st);
-	printf("size:[%d], uid:[%d], gid:[%d]\n", st.st_size, st.st_uid, st.st_gid);
+	printf("size:[%lld], uid:[%u], gid:[%u]\n", (long long)st.st_size, (unsigned)st.st_uid, (unsigned)st.st_gid);
 
 	return 0;
 }

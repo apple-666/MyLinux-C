@@ -8,9 +8,9 @@
 
 int main(int argc, char *argv[])
 {
-	char *p = "hello world";
+	char p[] = "hello world";
 
-	p[0] = "H";
+	p[0] = 'H';
 	printf("%s\n", p);
 
 	return 0;

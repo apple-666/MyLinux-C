@@ -1,3 +1,4 @@
+#include <sys/wait.h>
 /*
  * 提前做 未决信号集 阻塞signal信号。来解决僵尸问题
  */
