@@ -28,3 +28,16 @@ printf 'Sources: %d, failed: %d\n' "$count" "$failed"
 timeout 5 "$work/fork" > "$work/log"
 grep -F 'father:' "$work/log"
 grep -F 'child:' "$work/log"
+# Use the loopback interface only. Wait for LISTEN without consuming the one connection.
+tcp=10_socket/Socket编程/TCP
+"${cc[@]}" "$tcp/1_tcp_socket_server.c" -o "$work/server"
+"${cc[@]}" "$tcp/0_tcp_socket_client.c" -o "$work/client"
+timeout 8 "$work/server" > "$work/server.log" &
+pid=$!
+for attempt in {1..50}; do
+  grep -Eq '0100007F:1F90 +00000000:0000 +0A' /proc/net/tcp && break
+  sleep 0.05
+done
+kill -0 "$pid"
+timeout 5 "$work/client" | grep -F 'APPLE COME ON'
+wait "$pid"
